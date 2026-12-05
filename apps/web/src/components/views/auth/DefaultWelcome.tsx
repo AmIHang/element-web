@@ -37,6 +37,8 @@ const DefaultWelcome: React.FC<Props> = ({ serverConfig }) => {
 
     const showGuestFunctions = !!MatrixClientPeg.get();
     const isElement = isElementBranded();
+    // Element's own tagline only fits Element; other brands may bring their own
+    const tagline = isElement ? _t("welcome|tagline_element") : branding.get("welcome_tagline");
 
     const isQrLoginEnabled = useFeatureEnabled("feature_login_with_qr");
     const showQrButton = useAsyncMemo(async () => {
@@ -85,7 +87,7 @@ const DefaultWelcome: React.FC<Props> = ({ serverConfig }) => {
             <Heading as="h1" weight="semibold">
                 {isElement ? _t("welcome|title_element") : _t("welcome|title_generic", { brand })}
             </Heading>
-            {isElement && <Text size="md">{_t("welcome|tagline_element")}</Text>}
+            {tagline && <Text size="md">{tagline}</Text>}
 
             {body}
         </div>

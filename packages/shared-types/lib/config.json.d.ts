@@ -51,6 +51,7 @@ export interface WebConfigJson {
         logo_link_url?: string;
         auth_header_logo_url?: string;
         auth_footer_links?: { text: string; url: string }[];
+        welcome_tagline?: string; // shown below the welcome title when the brand is not Element
     };
 
     force_verification?: boolean; // if true, users must verify new logins
