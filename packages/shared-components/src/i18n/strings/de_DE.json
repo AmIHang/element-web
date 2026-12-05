@@ -320,7 +320,7 @@
             "credential_copilot": "GitHub-Token",
             "credential_help_claude": "Erstelle einen API-Schlüssel unter console.anthropic.com. Er wird bei Anthropic geprüft und danach nur auf diesem Computer verschlüsselt gespeichert.",
             "credential_help_copilot": "Verwende einen Fine-grained Personal Access Token mit der Berechtigung „Copilot Requests“ von einem Konto mit Copilot-Abo. Er wird bei GitHub geprüft und danach nur auf diesem Computer verschlüsselt gespeichert.",
-            "description": "Der Agent antwortet auf Direktnachrichten, deren Benachrichtigungsoption auf Agent steht. Seine Antworten werden als automatische Nachrichten gesendet. Er läuft nur, solange Element Desktop auf diesem Computer geöffnet ist.",
+            "description": "Der Agent antwortet auf Direktnachrichten, deren Benachrichtigungsoption auf Agent steht. Seine Antworten werden als automatische Nachrichten gesendet. Er läuft nur, solange die App auf diesem Computer geöffnet ist.",
             "disconnect": "Trennen",
             "error_invalid_credential": "Der Schlüssel oder Token wurde nicht akzeptiert. Prüfe ihn und versuche es erneut.",
             "error_missing_cli": "Für die Anmeldung wird die Anthropic CLI (ant) benötigt. Installiere sie und versuche es erneut.",
