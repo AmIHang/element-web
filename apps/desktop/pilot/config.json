@@ -22,6 +22,11 @@
         "welcome_tagline": "Vibe-coded, unverkäuflich und jetzt garantiert markenfrei."
     },
     "release_check_url": "https://api.github.com/repos/AmIHang/element-web/releases",
+    "help_url": "https://github.com/AmIHang/element-web",
+    "feedback": {
+        "existing_issues_url": "https://github.com/AmIHang/element-web/issues",
+        "new_issue_url": "https://github.com/AmIHang/element-web/issues/new"
+    },
     "integrations_ui_url": "https://scalar.vector.im/",
     "integrations_rest_url": "https://scalar.vector.im/api",
     "integrations_widgets_urls": [
@@ -31,8 +36,6 @@
         "https://scalar-staging.vector.im/api",
         "https://scalar-staging.riot.im/scalar/api"
     ],
-    "bug_report_endpoint_url": "https://rageshakes.element.io/api/submit",
-    "uisi_autorageshake_app": "element-auto-uisi",
     "room_directory": {
         "servers": ["matrix.org", "gitter.im"]
     },
@@ -41,22 +44,6 @@
         "https://matrix.org": false,
         "https://matrix-client.matrix.org": false
     },
-    "terms_and_conditions_links": [
-        {
-            "url": "https://element.io/privacy",
-            "text": "Privacy Policy"
-        },
-        {
-            "url": "https://element.io/cookie-policy",
-            "text": "Cookie Policy"
-        }
-    ],
-    "posthog": {
-        "project_api_key": "phc_Jzsm6DTm6V2705zeU5dcNvQDlonOR68XvX2sh1sEOHO",
-        "api_host": "https://posthog.element.io"
-    },
-    "privacy_policy_url": "https://element.io/cookie-policy",
-    "map_style_url": "https://api.maptiler.com/maps/streets/style.json?key=fU3vlMsMn4Jb6dnEIFsx",
     "setting_defaults": {
         "RustCrypto.staged_rollout_percent": 60
     },
