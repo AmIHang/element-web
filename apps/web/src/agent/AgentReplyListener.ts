@@ -47,7 +47,7 @@ export const AGENT_REPLY_MARKER = "io.element.pilot.agent";
  * the conversation goes to the agent and its reply is sent marked as chosen for the room:
  * - `notice`: as a notice, which clients show as automated and other agents and bots never answer
  * - `marker`: as a normal message with the hidden {@link AGENT_REPLY_MARKER}, which keeps other agents of
- *   Element Pilot from answering it
+ *   Unbranded Pilot from answering it
  *
  * A reply is always marked one way or the other, so it can never be taken for a message the user wrote.
  *

@@ -1,4 +1,4 @@
-# Builds the Element Pilot Windows client from this repository: the web app in apps/web is built and bundled
+# Builds the Unbranded Pilot Windows client from this repository: the web app in apps/web is built and bundled
 # into apps/desktop, rather than fetching an upstream Element Web release. The installers are not code signed.
 # It runs for pilot/v<version> tags (see `pnpm release:pilot`), publishing the installers as a GitHub release, and
 # when started by hand. Pushes to branches don't build.
@@ -84,7 +84,7 @@ jobs:
               run: |
                   ./scripts/layered.sh
 
-            - name: Work out the Element Pilot version
+            - name: Work out the Unbranded Pilot version
               id: version
               working-directory: apps/desktop
               run: |
@@ -124,7 +124,7 @@ jobs:
             - name: Upload installers
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
               with:
-                  name: element-pilot-win-${{ env.ARCH }}-${{ steps.version.outputs.version }}
+                  name: unbranded-pilot-win-${{ env.ARCH }}-${{ steps.version.outputs.version }}
                   path: apps/desktop/dist/squirrel-windows*/Element*Setup*.exe
                   if-no-files-found: error
                   retention-days: 14
@@ -138,6 +138,6 @@ jobs:
               run: |
                   # Versions with a pre-release label, like 1.3.0-beta.1, are published as pre-releases
                   prerelease=$([[ "$VERSION" == *-* ]] && echo --prerelease || true)
-                  gh release create "$GITHUB_REF_NAME" $prerelease --title "Element Pilot $VERSION" \
+                  gh release create "$GITHUB_REF_NAME" $prerelease --title "Unbranded Pilot $VERSION" \
                       --notes "Based on Element $UPSTREAM." \
                       apps/desktop/dist/squirrel-windows*/Element*Setup*.exe

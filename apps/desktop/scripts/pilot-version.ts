@@ -7,7 +7,7 @@ Please see LICENSE in the repository root for full details.
 */
 
 /*
- * Element Pilot is released under its own version, kept in pilot/build.json, apart from the Element version in
+ * Unbranded Pilot is released under its own version, kept in pilot/build.json, apart from the Element version in
  * package.json. Run without arguments, this prints the version a CI build gets: the release version for a
  * `pilot/v<version>` tag, otherwise a development version after it.
  */
@@ -15,10 +15,10 @@ Please see LICENSE in the repository root for full details.
 import { promises as fs } from "node:fs";
 import * as url from "node:url";
 
-/** Prefix of the git tags that release Element Pilot, so they don't mix with Element's `v<version>` tags. */
+/** Prefix of the git tags that release Unbranded Pilot, so they don't mix with Element's `v<version>` tags. */
 export const TAG_PREFIX = "pilot/v";
 
-/** The variant file holding the Element Pilot version. */
+/** The variant file holding the Unbranded Pilot version. */
 export const VARIANT_FILE = "pilot/build.json";
 
 /** How to change the version: a part to increase, or the new version itself. */
@@ -60,7 +60,7 @@ export function bumpVersion(current: string, bump: VersionBump): string {
 }
 
 /**
- * Returns the version a CI build of Element Pilot gets.
+ * Returns the version a CI build of Unbranded Pilot gets.
  * @param version - the version in pilot/build.json.
  * @param ref - the git ref being built, e.g. `refs/tags/pilot/v1.2.3` or `refs/heads/develop`.
  * @param runNumber - the number of the CI run, which tells development builds apart.
@@ -79,7 +79,7 @@ export function buildVersion(version: string, ref: string, runNumber: string): s
     return `${bumpVersion(version, "patch")}-dev.${runNumber}`;
 }
 
-/** Reads the Element Pilot version from pilot/build.json. */
+/** Reads the Unbranded Pilot version from pilot/build.json. */
 export async function readPilotVersion(): Promise<string> {
     const variant = JSON.parse(await fs.readFile(VARIANT_FILE, "utf8"));
     return variant.version;

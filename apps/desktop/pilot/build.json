@@ -1,10 +1,11 @@
 {
     "version": "1.2.0",
     "appId": "im.riot.pilot",
-    "name": "element-desktop-pilot",
-    "productName": "Element Pilot",
-    "description": "Element Pilot: Element with an AI agent, installed beside Element",
+    "name": "unbranded-pilot",
+    "productName": "Unbranded Pilot",
+    "formerProductName": "Element Pilot",
+    "description": "Unbranded Pilot: a Matrix client with an AI agent, based on the open-source Element code",
     "protocols": ["io.element.pilot"],
-    "linux.executableName": "element-desktop-pilot",
-    "linux.deb.name": "element-pilot"
+    "linux.executableName": "unbranded-pilot",
+    "linux.deb.name": "unbranded-pilot"
 }

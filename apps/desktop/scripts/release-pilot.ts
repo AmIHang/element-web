@@ -7,7 +7,7 @@ Please see LICENSE in the repository root for full details.
 */
 
 /*
- * Starts an Element Pilot release: creates the release branch `release/pilot-<version>` from the current commit,
+ * Starts an Unbranded Pilot release: creates the release branch `release/pilot-<version>` from the current commit,
  * sets the new version in pilot/build.json there, commits it and tags the commit `pilot/v<version>`. Pushing the
  * tag builds the release.
  *
@@ -44,10 +44,10 @@ async function main(args: string[]): Promise<number> {
     await fs.writeFile(VARIANT_FILE, variant.replace(/("version":\s*)"[^"]*"/, `$1"${version}"`));
 
     // Commit only the variant file, so other changes in the working tree stay out of the release commit
-    git("commit", "-m", `Release Element Pilot ${version}`, "--", VARIANT_FILE);
-    git("tag", "-a", tag, "-m", `Element Pilot ${version}`);
+    git("commit", "-m", `Release Unbranded Pilot ${version}`, "--", VARIANT_FILE);
+    git("tag", "-a", tag, "-m", `Unbranded Pilot ${version}`);
 
-    console.log(`Element Pilot ${current} -> ${version} on ${branch}, tagged ${tag}. Push the branch, then the tag:`);
+    console.log(`Unbranded Pilot ${current} -> ${version} on ${branch}, tagged ${tag}. Push the branch, then the tag:`);
     console.log(`    git push origin ${branch}`);
     console.log(`    git push origin ${tag}`);
     return 0;

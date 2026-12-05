@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-only OR GPL-3.0-only OR LicenseRef-Element-Com
 Please see LICENSE files in the repository root for full details.
 */
 
-// Element Pilot has no update server, so it can't update itself like Element does. Instead this checks its GitHub
+// Unbranded Pilot has no update server, so it can't update itself like Element does. Instead this checks its GitHub
 // releases for a newer version and tells the renderer, which offers the release page to download the installer.
 
 import { app } from "electron";
@@ -13,7 +13,7 @@ import { app } from "electron";
 const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 const INITIAL_CHECK_DELAY_MS = 30 * 1000;
 
-/** Releases of Element Pilot are tagged pilot/v<version>; other releases of the repository are not for this app. */
+/** Releases of Unbranded Pilot are tagged pilot/v<version>; other releases of the repository are not for this app. */
 const TAG_PREFIX = "pilot/v";
 
 /** The fields of a release in the GitHub API that the check needs. */

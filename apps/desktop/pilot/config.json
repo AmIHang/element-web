@@ -8,7 +8,7 @@
             "base_url": "https://vector.im"
         }
     },
-    "brand": "Element Pilot",
+    "brand": "Unbranded Pilot",
     "release_check_url": "https://api.github.com/repos/AmIHang/element-web/releases",
     "integrations_ui_url": "https://scalar.vector.im/",
     "integrations_rest_url": "https://scalar.vector.im/api",

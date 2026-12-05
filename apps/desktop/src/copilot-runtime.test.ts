@@ -11,7 +11,7 @@ import { expect, describe, it } from "vitest";
 import { getCopilotRuntimePath, getUnpackedCopilotRuntimePath } from "./copilot-runtime.js";
 
 describe("getUnpackedCopilotRuntimePath", () => {
-    const resources = path.join(path.sep, "Element Pilot", "resources");
+    const resources = path.join(path.sep, "Unbranded Pilot", "resources");
     const packageInAsar = path.join(resources, "app.asar", "node_modules", "@github", "copilot-sdk-win32-x64");
 
     it("points to the runtime unpacked next to app.asar", () => {

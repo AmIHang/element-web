@@ -600,7 +600,7 @@ function isUserId(value: unknown): value is string {
 
 /**
  * The folder with the instructions for each chat partner: "contacts" in a folder named like Element's data folder
- * in the user's documents, such as Documents\Element Pilot\contacts. Unlike the application data, which lies next to
+ * in the user's documents, such as Documents\Unbranded Pilot\contacts. Unlike the application data, which lies next to
  * where Element is installed, the documents are not touched when Element is uninstalled or installed again.
  */
 export function getContactsPath(): string {
