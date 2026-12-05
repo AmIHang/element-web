@@ -18,7 +18,12 @@ import {
 } from "matrix-js-sdk/src/matrix";
 import { mkEvent, mkMessage, stubClient } from "test-utils";
 
-import { AGENT_REPLY_MARKER, AgentReplyListener, REPLY_DELAY_MS } from "./AgentReplyListener";
+import {
+    AGENT_REPLY_MARKER,
+    AgentReplyListener,
+    FORMER_AGENT_REPLY_MARKER,
+    REPLY_DELAY_MS,
+} from "./AgentReplyListener";
 import type { AgentApi } from "./AgentApi";
 import DMRoomMap from "../utils/DMRoomMap";
 import { AgentRoomStore } from "./AgentRoomStore";
@@ -142,16 +147,19 @@ describe("AgentReplyListener", () => {
         expect(client.sendMessage).toHaveBeenCalledWith(ROOM_ID, content);
     });
 
-    it("does not reply to a reply of the partner's agent sent with the hidden marker", async () => {
-        const event = mkMessage({ room: ROOM_ID, user: PARTNER, msg: "Hi", ts: Date.now(), event: true });
-        event.getContent()[AGENT_REPLY_MARKER] = true;
-        events.push(event);
-        client.emit(RoomEvent.Timeline, event, room, false, false, LIVE);
+    it.each([AGENT_REPLY_MARKER, FORMER_AGENT_REPLY_MARKER])(
+        "does not reply to a reply of the partner's agent sent with the hidden marker %s",
+        async (marker) => {
+            const event = mkMessage({ room: ROOM_ID, user: PARTNER, msg: "Hi", ts: Date.now(), event: true });
+            event.getContent()[marker] = true;
+            events.push(event);
+            client.emit(RoomEvent.Timeline, event, room, false, false, LIVE);
 
-        await waitForReply();
+            await waitForReply();
 
-        expect(agent.generateReply).not.toHaveBeenCalled();
-    });
+            expect(agent.generateReply).not.toHaveBeenCalled();
+        },
+    );
 
     it("waits for the partner to finish writing and replies once", async () => {
         receive(PARTNER, "Hi");

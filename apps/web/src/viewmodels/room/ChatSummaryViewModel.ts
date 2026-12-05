@@ -15,7 +15,7 @@ import {
 import type { AgentSummaryMessage } from "shared-types";
 
 import type { AgentApi } from "../../agent/AgentApi";
-import { AGENT_REPLY_MARKER } from "../../agent/AgentReplyListener";
+import { hasAgentReplyMarker } from "../../agent/AgentReplyListener";
 import DMRoomMap from "../../utils/DMRoomMap";
 import defaultDispatcher from "../../dispatcher/dispatcher";
 import { Action } from "../../dispatcher/actions";
@@ -142,7 +142,7 @@ export class ChatSummaryViewModel
                 sender: event.sender?.name ?? event.getSender() ?? "",
                 own,
                 // The agent's replies are sent by the user, marked as notices or with the agent's marker
-                byAgent: own && (content.msgtype === MsgType.Notice || Boolean(content[AGENT_REPLY_MARKER])),
+                byAgent: own && (content.msgtype === MsgType.Notice || hasAgentReplyMarker(content)),
                 ts: event.getTs(),
                 text: body,
             });

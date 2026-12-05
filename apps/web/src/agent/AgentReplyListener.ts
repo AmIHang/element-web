@@ -38,7 +38,15 @@ const ANSWERED_MSGTYPES: ReadonlySet<string | undefined> = new Set<string | unde
  * A key in the content of a reply sent as a normal message with the `marker` marking. Clients don't show it, but
  * it lets agents recognise the reply as automated and not answer it.
  */
-export const AGENT_REPLY_MARKER = "io.element.pilot.agent";
+export const AGENT_REPLY_MARKER = "io.github.amihang.pilot.agent";
+
+/** The key replies were marked with before the app was renamed from Element Pilot; still recognised. */
+export const FORMER_AGENT_REPLY_MARKER = "io.element.pilot.agent";
+
+/** Whether the content of a message is marked as a reply of an agent, with the current or the former key */
+export function hasAgentReplyMarker(content: Record<string, unknown>): boolean {
+    return Boolean(content[AGENT_REPLY_MARKER] || content[FORMER_AGENT_REPLY_MARKER]);
+}
 
 /**
  * Replies to the direct messages the user marked for the agent, through the agent of the platform.
@@ -147,7 +155,7 @@ export class AgentReplyListener {
         const partnerId = DMRoomMap.shared()?.getUserIdForRoomId(room.roomId);
         const content = event.getContent();
         return (
-            event.getSender() === partnerId && ANSWERED_MSGTYPES.has(content.msgtype) && !content[AGENT_REPLY_MARKER]
+            event.getSender() === partnerId && ANSWERED_MSGTYPES.has(content.msgtype) && !hasAgentReplyMarker(content)
         );
     }
 

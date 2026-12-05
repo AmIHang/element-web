@@ -14,7 +14,7 @@ import type { AgentResult } from "shared-types";
 
 import { ChatSummaryViewModel, SUMMARY_LENGTH } from "./ChatSummaryViewModel";
 import type { AgentApi } from "../../agent/AgentApi";
-import { AGENT_REPLY_MARKER } from "../../agent/AgentReplyListener";
+import { AGENT_REPLY_MARKER, FORMER_AGENT_REPLY_MARKER } from "../../agent/AgentReplyListener";
 import DMRoomMap from "../../utils/DMRoomMap";
 import defaultDispatcher from "../../dispatcher/dispatcher";
 import { Action } from "../../dispatcher/actions";
@@ -89,15 +89,18 @@ describe("ChatSummaryViewModel", () => {
         expect(vm!.getSnapshot()).toEqual({ loading: false, summary: SUMMARY, messageCount: 3, error: undefined });
     });
 
-    it("recognises replies of the agent sent as normal messages with the marker", async () => {
-        const reply = message(me, "Alice is away");
-        reply.getContent()[AGENT_REPLY_MARKER] = true;
-        events.push(reply);
+    it.each([AGENT_REPLY_MARKER, FORMER_AGENT_REPLY_MARKER])(
+        "recognises replies of the agent sent as normal messages with the marker %s",
+        async (marker) => {
+            const reply = message(me, "Alice is away");
+            reply.getContent()[marker] = true;
+            events.push(reply);
 
-        await createViewModel();
+            await createViewModel();
 
-        expect(agent.generateSummary.mock.calls[0][0].messages[0].byAgent).toBe(true);
-    });
+            expect(agent.generateSummary.mock.calls[0][0].messages[0].byAgent).toBe(true);
+        },
+    );
 
     it("leaves out other events, empty messages and edits", async () => {
         const edit = message(PARTNER, "* fixed");
