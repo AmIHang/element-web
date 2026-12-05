@@ -554,7 +554,7 @@ export default class MatrixChat extends React.PureComponent<IProps, IState> {
 
         const waitText = _t("console_wait");
         const scamText = _t("console_scam_warning");
-        const devText = _t("console_dev_note");
+        const devText = _t("console_dev_note_brand", { brand: SdkConfig.get().brand });
 
         global.mx_rage_logger.bypassRageshake(
             "log",

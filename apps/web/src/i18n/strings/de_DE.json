@@ -643,7 +643,6 @@
         "stop_voice_message": "Aufnahme beenden",
         "voice_message_button": "Sprachnachricht"
     },
-    "console_dev_note": "Falls du weißt, was du machst: Element ist Open Source! Checke unser GitHub aus (https://github.com/vector-im/element-web/) und hilf mit!",
     "console_scam_warning": "Wenn dir jemand gesagt hat, dass du hier etwas einfügen sollst, ist die Wahrscheinlichkeit sehr groß, dass du von der Person betrogen wirst!",
     "console_wait": "Warte!",
     "create_room": {
@@ -1111,11 +1110,9 @@
         "hs_blocked": "Dieser Dienst wurde vom Kontoanbieter gesperrt.",
         "invalid_configuration_mixed_server": "Ungültige Konfiguration: default_hs_url kann nicht zeitgleich mit default_server_name oder default_server_config festgelegt werden",
         "invalid_configuration_no_server": "Ungültige Konfiguration: Es wurde kein Standardserver angegeben.",
-        "invalid_json": "Deine Element-Konfiguration enthält ungültiges JSON. Bitte korrigiere das Problem und lade die Seite neu.",
         "invalid_json_detail": "Die Nachricht des Parsers ist: %(message)s",
         "invalid_json_generic": "Ungültiges JSON",
         "mau": "Dieser Dienst hat sein Limit für monatlich aktive Nutzer erreicht.",
-        "misconfigured": "Dein Element ist falsch konfiguriert",
         "mixed_content": "Es kann keine Verbindung zum Homeserver über HTTP aufgebaut werden, wenn die Adresszeile des Browsers eine HTTPS-URL enthält. Verwende entweder HTTPS oder <a>erlaube unsichere Skripte</a>.",
         "non_urgent_echo_failure_toast": "Dein Server antwortet auf einige <a>Anfragen</a> nicht.",
         "resource_limits": "Dieser Dienst hat eines seiner Ressourcenlimits überschritten.",
@@ -1136,7 +1133,9 @@
         "unknown": "Unbekannter Fehler",
         "unknown_error_code": "Unbekannter Fehlercode",
         "update_history_visibility": "Die Sichtbarkeit des Nachrichtenverlaufs konnte nicht geändert werden",
-        "update_power_level": "Ändern der Berechtigungsstufe fehlgeschlagen"
+        "update_power_level": "Ändern der Berechtigungsstufe fehlgeschlagen",
+        "invalid_json_config": "Die Konfiguration der App enthält ungültiges JSON. Bitte korrigiere das Problem und lade die Seite neu.",
+        "misconfigured_app": "Die App ist falsch konfiguriert"
     },
     "error_app_open_in_another_tab": "Wechsle zu einem anderen Tab um mit %(brand)s zu verbinden. Dieser Tab kann jetzt geschlossen werden.",
     "error_app_open_in_another_tab_title": "%(brand)s läuft bereits in einem anderen Tab",
@@ -4129,5 +4128,6 @@
             "userInputs": "Personenbezogene oder seitenbezogene Daten sollten hier nicht vorhanden sein.",
             "wordByItself": "Ein einzelnes Wort ist einfach zu erraten"
         }
-    }
+    },
+    "console_dev_note_brand": "Falls du weißt, was du machst: %(brand)s ist Open Source – schau dir den Quellcode an!"
 }
