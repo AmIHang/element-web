@@ -52,12 +52,22 @@ import { getArgs } from "./args.js";
 import { configureSpellChecker } from "./spellcheck.js";
 import { type ConfigOptions, loadConfig } from "./config.js";
 import { stopCopilot } from "./agent.js";
+import { moveDataOfFormerName } from "./former-name.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const buildConfig = getBuildConfig();
 const protocolHandler = new ProtocolHandler(buildConfig.protocol);
 const args = getArgs(protocolHandler);
+
+// After a rename, take over the data of the former name, unless a profile directory was given on the command line
+if (buildConfig.formerProductName && args.userDataPath === app.getPath("userData")) {
+    moveDataOfFormerName(buildConfig.formerProductName, path.basename(args.userDataPath), [
+        path.dirname(args.userDataPath),
+        process.platform === "win32" ? process.env.LOCALAPPDATA : undefined,
+        app.getPath("documents"),
+    ]);
+}
 
 app.setPath("userData", args.userDataPath);
 

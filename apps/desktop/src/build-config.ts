@@ -23,6 +23,8 @@ interface BuildConfig {
     // Subject name of the code signing cert used for Windows packages, if signed
     // used as a basis for the Tray GUID which must be rolled if the certificate changes.
     windowsCertSubjectName: string | undefined;
+    // Product name the app had before it was renamed, whose data folders are moved to the current name
+    formerProductName: string | undefined;
 }
 
 export function getBuildConfig(): BuildConfig {
@@ -32,6 +34,7 @@ export function getBuildConfig(): BuildConfig {
             appId: (packageJson["electron_appId"] as string) || "im.riot.app",
             protocol: (packageJson["electron_protocol"] as string) || "io.element.desktop",
             windowsCertSubjectName: packageJson["electron_windows_cert_sn"] as string,
+            formerProductName: packageJson["electron_formerProductName"] as string | undefined,
         };
     }
 

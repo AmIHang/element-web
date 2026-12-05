@@ -54,6 +54,8 @@ interface ExtraMetadata extends Metadata {
     electron_appId: string;
     electron_protocol: string;
     electron_windows_cert_sn?: string;
+    // The product name the variant had before, whose data the app moves to its current name
+    electron_formerProductName?: string;
     // The Element version a variant with its own version is based on
     upstreamVersion?: string;
 }
@@ -66,8 +68,10 @@ interface Variant extends Metadata {
     "linux.executableName"?: string;
     "linux.deb.name"?: string;
     "protocols": string[];
-    // Version of a variant released apart from Element, such as Element Pilot. Defaults to the package.json version.
+    // Version of a variant released apart from Element, such as Unbranded Pilot. Defaults to the package.json version.
     "version"?: string;
+    // Product name the variant had before it was renamed, so the app moves the data of that name to its current one
+    "formerProductName"?: string;
 }
 
 type Writable<T> = NonNullable<
@@ -268,6 +272,10 @@ if (process.env.VERSION) {
     config.extraMetadata.version = process.env.VERSION;
 }
 
+if (variant.formerProductName) {
+    config.extraMetadata.electron_formerProductName = variant.formerProductName;
+}
+
 if (variant["linux.deb.name"]) {
     config.deb.fpm.push("--name", variant["linux.deb.name"]);
 }
@@ -287,6 +295,10 @@ if (os.platform() === "linux") {
     // Electron crashes on debian if there's a space in the path.
     // https://github.com/vector-im/element-web/issues/13171
     config.extraMetadata.productName = config.extraMetadata.productName.replace(/ /g, "-");
+    config.extraMetadata.electron_formerProductName = config.extraMetadata.electron_formerProductName?.replace(
+        / /g,
+        "-",
+    );
 
     /**
      * Allow specifying deb changelog via env var
